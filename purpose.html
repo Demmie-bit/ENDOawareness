@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Our Purpose | Endocrine Cancer Awareness</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+
+let currentSlide = 0;
+
+function moveSlide(direction){
+
+const track = document.querySelector(".carousel-track");
+const slides = document.querySelectorAll(".slide");
+
+currentSlide = currentSlide + direction;
+
+if(currentSlide < 0){
+currentSlide = slides.length - 1;
+}
+
+if(currentSlide >= slides.length){
+currentSlide = 0;
+}
+
+track.style.transform = "translateX(-" + currentSlide * 100 + "%)";
+}
+
+</script>
+<body>
+
+<header>
+    <h1>Our Purpose</h1>
+    <nav>
+        <a href="index.html">Overview</a>
+        <a href="purpose.html">Our Purpose</a>
+        <a href="specifics.html">Cancer Specifics</a>
+    </nav>
+</header>
+
+<section class="content">
+    <div class="card">
+        <div class="ribbon ribbon-purple">Our Mission</div>
+        <h2>Why We Chose This Issue</h2>
+        <p>
+            Our mission is to raise awareness about pancreatic endocrine cancer
+            and thyroid cancer — two cancers that are steadily increasing in
+            prevalence worldwide.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="ribbon ribbon-purple">The Growing Concern</div>
+        <section class="environment-carousel">
+
+<h2>Environmental Concerns</h2>
+
+<div class="carousel-container">
+
+<button class="arrow left" onclick="moveSlide(-1)">&#10094;</button>
+
+<div class="carousel-track">
+
+<div class="slide">
+<p>
+The health of the endocrine system is closely connected to the environment. 
+Many chemicals released into air, water, soil, and consumer products can 
+interfere with hormones. These chemicals are known as endocrine-disrupting 
+chemicals (EDCs) because they can imitate, block, or alter natural hormones.
+</p>
+</div>
+
+<div class="slide">
+<p>
+EDCs can enter the body through food, drinking water, air pollution, 
+and everyday products like plastics, cosmetics, and pesticides. 
+These substances can confuse the endocrine system by sending 
+incorrect signals to glands such as the thyroid or pancreas.
+</p>
+</div>
+
+<div class="slide">
+<p>
+Scientists have linked certain environmental chemicals to disorders 
+such as thyroid disease, reproductive problems, metabolic disorders, 
+and some endocrine cancers. Chemicals like BPA, pesticides, and 
+industrial pollutants are commonly studied for their hormone effects.
+</p>
+</div>
+
+<div class="slide">
+<p>
+Because hormones control so many processes in the body, even small 
+disruptions can have widespread effects. Endocrinologists and 
+environmental health researchers work together to better understand 
+these risks and protect human health.
+</p>
+</div>
+
+</div>
+
+<button class="arrow right" onclick="moveSlide(1)">&#10095;</button>
+
+</div>
+
+</section>
+    </div>
+
+    <div class="card">
+        <div class="ribbon ribbon-purple">Role of Endocrinologists</div>
+        <p>
+            Endocrinologists are essential in diagnosing, treating, and researching
+            hormone-related cancers. Their expertise helps improve survival rates
+            and advance medical innovation.
+        </p>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <h3>Contact Us</h3>
+        <p>Email: <a href="mailto:purpleribbonbattle@gmail.com">purpleribbonbattle@gmail.com</a></p>
+        <p>Phone: <a href="tel:+6126550643">(612) 655-0643</a></p>
+        <p>Follow us on Instagram: 
+            <a href="https://www.instagram.com/endoawareness2026" target="_blank">@ENDOAWARENESS2026</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>

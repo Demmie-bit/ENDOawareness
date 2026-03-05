@@ -1,0 +1,376 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4e9ff; /* pastel purple */
+    color: #333;
+}
+
+/* Header & Nav */
+header {
+    background-color: #d8b4f8;
+    padding: 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+/* Full-page background image */
+body {
+    background-image: url('background.jpg'); /* replace with your file path */
+    background-size: cover;       /* makes the image cover entire screen */
+    background-position: center;  /* centers the image */
+    background-repeat: no-repeat; /* prevents tiling */
+    background-attachment: fixed; /* makes it stay in place when scrolling */
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+/* Optional: add a semi-transparent overlay to make text easier to read */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(120, 81, 160, 0.349); /* pastel purple overlay, adjust opacity */
+    z-index: -1; /* behind everything */
+}
+
+/* Ensure content appears above overlay */
+header, .hero, .content, footer {
+    position: relative;
+    z-index: 1;
+}
+
+nav a {
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    color: #008080; /* teal */
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ff69b4; /* pink */
+}
+
+/* Hero section adjustment */
+.hero {
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Hero card styling */
+.hero-card {
+    background-color: #ede0ff; /* pastel purple */
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    max-width: 800px;
+    text-align: center;
+    position: relative;
+    animation: fadeIn 1.5s ease;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hero-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+.hero-card h2 {
+    color: #7719b9;
+    margin-bottom: 20px;
+}
+
+/* Ribbon for hero card */
+.hero-card .ribbon {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    padding: 8px 18px;
+    font-weight: bold;
+    color: white;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.ribbon-purple {
+    background-color: #9b59b6;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    .hero-card {
+        padding: 30px 20px;
+    }
+}
+
+/* Content */
+.content {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1, h2 {
+    display: inline-block;          /* shrink background to text width */
+    background-color: rgba(216, 180, 248, 0.7); /* pastel purple, semi-transparent */
+    padding: 8px 15px;              /* space around text */
+    border-radius: 8px;             /* rounded corners */
+    color: #6a0dad;                 /* dark purple text for contrast */
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Optional: Add a subtle shadow to make headings pop */
+h1, h2 {
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Placeholder for board content */
+.placeholder {
+    background-color: white;
+    padding: 20px;
+    border-left: 5px solid #ff69b4;
+    margin-bottom: 40px;
+}
+
+/* Cards */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Ribbon Styles */
+.ribbon {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    padding: 5px 15px;
+    color: white;
+    font-weight: bold;
+    border-radius: 4px;
+    font-size: 0.85em;
+}
+
+.ribbon-pink {
+    background-color: #ff69b4;
+}
+
+.ribbon-teal {
+    background-color: #008080;
+}
+
+/* Footer */
+footer {
+    background-color: #d8b4f8;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Mobile adjustments */
+@media(max-width: 600px) {
+    .hero {
+        padding: 30px 15px;
+    }
+    
+    nav a {
+        display: block;
+        margin: 10px 0;
+    }
+    
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+}
+.slides-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.slides-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #ff69b4; /* optional colorful border */
+    border-radius: 12px;
+}
+.card .source {
+    font-size: 0.8em;
+    color: #555;
+    margin-top: 10px;
+    font-style: italic;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* full viewport height */
+    margin: 0;
+}
+
+/* The wrapper grows to take available space */
+.page-wrapper {
+    flex: 1; /* takes all space above footer */
+}
+
+/* Footer styling */
+footer {
+    background-color: #c291ecde;
+    text-align: center;
+    padding: 20px;
+    margin-top: 0;
+}
+/* Card spacing */
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px 30px;
+    border-radius: 12px;
+    position: relative;
+    margin-bottom: 40px; /* increased spacing between cards */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+@media (max-width: 600px) {
+    .card {
+        margin-bottom: 30px; /* slightly less spacing on mobile to fit screen */
+    }
+}
+/* Body text */
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Main headers */
+h1, h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* Optional: make section titles look nicer */
+h2 {
+    font-size: 32px;
+}
+
+h1 {
+    font-size: 48px;
+}
+h1, h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    padding: 8px 14px;
+    display: inline-block;
+}
+.environment-carousel{
+    text-align:center;
+    margin-top:40px;
+}
+
+.carousel-container{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    max-width:800px;
+    margin:auto;
+}
+
+.carousel-track{
+    display:flex;
+    transition:transform 0.5s ease;
+    width:100%;
+}
+
+.slide{
+    min-width:100%;
+    padding:30px;
+}
+
+.slide p{
+    background:rgba(255,255,255,0.85);
+    padding:25px;
+    border-radius:12px;
+    font-size:18px;
+    line-height:1.6;
+}
+
+.arrow{
+    background:white;
+    border:none;
+    font-size:30px;
+    padding:10px 15px;
+    cursor:pointer;
+    border-radius:50%;
+    box-shadow:0 3px 8px rgba(0,0,0,0.2);
+}
+
+.arrow:hover{
+    background:#f2f2f2;
+}
+.arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:white;
+    border:none;
+    font-size:30px;
+    padding:12px 16px;
+    cursor:pointer;
+    border-radius:50%;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    z-index:10;
+}
+
+.left{
+    left:10px;
+}
+
+.right{
+    right:10px;
+}
+.carousel-container{
+    position:relative;
+    overflow:hidden;
+    max-width:800px;
+    margin:auto;
+}
